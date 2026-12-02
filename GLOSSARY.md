@@ -26,6 +26,10 @@ _Avoid_: MCP server (for this meaning), backend, sandbox, downstream
 The component that starts and stops an **Upstream**, either as a plain side process or inside a **Sandbox**.
 _Avoid_: Runner, spawner, supervisor
 
+**Upstream entry**:
+The saved configuration of one **Upstream**: its name, how the **Gateway** launches and reaches it, and its **Credential slots**. Its name is chosen once by the user and never changes.
+_Avoid_: Server config, upstream definition
+
 **Sandbox**:
 The isolation unit a **Launcher** creates to run one **Upstream** for one user.
 _Avoid_: Container, upstream
@@ -47,6 +51,10 @@ _Avoid_: Pass-through token, user token
 **Static credential**:
 An **Upstream credential** the user supplies by hand, for an **Upstream** without OAuth.
 _Avoid_: API key (as the generic term), PAT
+
+**Credential slot**:
+A named place in an **Upstream entry** for one **Static credential**, saying where the **Gateway** puts its value when it launches or calls the **Upstream**. The entry holds the slot; only the **Secret backend** holds the value.
+_Avoid_: Secret reference, secret placeholder
 
 **Credential lifetime cap**:
 The admin-set maximum lifetime of a **Static credential** for one **Upstream**. A user may choose a shorter lifetime, never a longer one.
