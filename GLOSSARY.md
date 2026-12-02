@@ -89,7 +89,7 @@ _Avoid_: Shared mode, self-hosted mode, server mode
 ### Tools and policy
 
 **Prefixed tool name**:
-The name under which a **Client** sees an **Upstream**'s tool: the **Upstream**'s name followed by the tool's own name. It is the only name a tool is ever exposed or called by.
+The name under which a **Client** sees an **Upstream**'s tool: the **Upstream**'s name, `__`, then the tool's own name (`github__create_issue`). It is at most 128 characters; a longer one is cut to 119 characters plus `_` and 8 hex characters of a SHA-256 of the full name. It is the only name a tool is ever exposed or called by.
 _Avoid_: Alias, bare name, namespaced tool
 
 **Rule**:
