@@ -11,6 +11,20 @@ Full design: `docs/DESIGN.md`. If this file and the design doc disagree, ask bef
 - Keep each task small and self-contained: exact files, interfaces, behaviour, and acceptance checks. If a task would need a judgement call, the planner makes it first and writes the answer into the task.
 - Implementing models follow the task as written. If something is unclear or missing, they stop and report back rather than decide.
 
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues on `devinsba/mcp-gateway`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
 ## Working rules
 
 - Do not decide anything under "Open" below without asking me first.
