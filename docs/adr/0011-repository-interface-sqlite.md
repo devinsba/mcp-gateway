@@ -4,4 +4,4 @@ The rest of the system never touches a database directly; storage sits behind a 
 
 ## Consequences
 
-Which Go query builder the SQL implementation uses is open (https://github.com/devinsba/mcp-gateway/issues/3).
+The SQL implementation uses Bob with `bobgen-sql` code generation over `modernc.org/sqlite`, with forward-only goose migrations run at startup; see [SQL query builder](https://github.com/devinsba/mcp-gateway/issues/26).
