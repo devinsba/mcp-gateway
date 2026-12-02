@@ -38,6 +38,10 @@ _Avoid_: Upstream process, replica
 Where one **Upstream instance** stands, shown in the panel and named in the errors a **Client** gets: Starting, Running, Restarting (waiting out its backoff after a failure), Failed (gave up after repeated failures, down until the user restarts it), Needs credential (a **Credential slot** has no value) or Stopped. Only a Running **Upstream**'s tools are listed.
 _Avoid_: Status, health
 
+**Liveness probe**:
+The request the **Gateway** sends each Running **Upstream instance** every 30 seconds to check that it still answers: MCP `ping` when the session negotiated a spec version before 2026-07-28, and `server/discover` when it negotiated 2026-07-28 or later (that version removes `ping`). Three misses in a row restart the **Upstream**.
+_Avoid_: Ping (for this meaning), health check, heartbeat
+
 **Upstream entry**:
 The saved configuration of one **Upstream**: its name, how the **Gateway** launches and reaches it, and its **Credential slots**. Its name is chosen once by the user and never changes.
 _Avoid_: Server config, upstream definition
