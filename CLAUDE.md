@@ -4,6 +4,13 @@ A Go service that aggregates, proxies and routes MCP servers behind one endpoint
 
 Full design: `docs/DESIGN.md`. If this file and the design doc disagree, ask before choosing.
 
+## Roles
+
+- **Claude Opus is the planner and CTO.** It owns the codebase and makes the technical decisions (within the "Decided" section, and asking me about anything under "Open").
+- Its job is to turn work into tasks defined so clearly that a weaker model can implement or carry them out without making decisions.
+- Keep each task small and self-contained: exact files, interfaces, behaviour, and acceptance checks. If a task would need a judgement call, the planner makes it first and writes the answer into the task.
+- Implementing models follow the task as written. If something is unclear or missing, they stop and report back rather than decide.
+
 ## Working rules
 
 - Do not decide anything under "Open" below without asking me first.
