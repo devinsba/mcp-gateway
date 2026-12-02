@@ -34,6 +34,10 @@ _Avoid_: Launch config, upstream definition
 One running **Upstream** for one Upstream name and one user. In **Single-user mode** each **Upstream** has exactly one, shared by every **Client**.
 _Avoid_: Upstream process, replica
 
+**Upstream state**:
+Where one **Upstream instance** stands, shown in the panel and named in the errors a **Client** gets: Starting, Running, Restarting (waiting out its backoff after a failure), Failed (gave up after repeated failures, down until the user restarts it), Needs credential (a **Credential slot** has no value) or Stopped. Only a Running **Upstream**'s tools are listed.
+_Avoid_: Status, health
+
 **Upstream entry**:
 The saved configuration of one **Upstream**: its name, how the **Gateway** launches and reaches it, and its **Credential slots**. Its name is chosen once by the user and never changes.
 _Avoid_: Server config, upstream definition
@@ -115,7 +119,7 @@ A metadata-only record of an admin action, such as changing a **Rule**, an **App
 _Avoid_: Admin log, audit event (for this meaning)
 
 **System event**:
-A metadata-only record of something the **Gateway** or an **Upstream** did on its own, with no person behind it, such as **Drift**.
+A metadata-only record of something the **Gateway** or an **Upstream** did on its own, with no person behind it, such as **Drift** or an **Upstream** crashing, restarting or failing. Unlike other writes to the **Audit record**, a System event about an **Upstream** failure fails open: if it can't be written, the restart goes ahead and the failure is logged.
 _Avoid_: Admin event or audit event (for this meaning)
 
 **Audit record**:
