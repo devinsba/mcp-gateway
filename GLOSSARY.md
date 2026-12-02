@@ -23,8 +23,16 @@ An MCP server that the **Gateway** fronts and forwards calls to.
 _Avoid_: MCP server (for this meaning), backend, sandbox, downstream
 
 **Launcher**:
-The component that starts and stops an **Upstream**, either as a plain side process or inside a **Sandbox**.
+The component that starts and stops an **Upstream**, either as a plain side process or inside a **Sandbox**. It reports only whether the process is alive; MCP-level health is the **Gateway**'s job.
 _Avoid_: Runner, spawner, supervisor
+
+**Launch spec**:
+The resolved data the **Gateway** hands a **Launcher** to start one **Upstream instance**: its Upstream name and user, command, args, environment and **Credential slot** values. The **Launcher** never reads the **Secret backend** itself.
+_Avoid_: Launch config, upstream definition
+
+**Upstream instance**:
+One running **Upstream** for one Upstream name and one user. In **Single-user mode** each **Upstream** has exactly one, shared by every **Client**.
+_Avoid_: Upstream process, replica
 
 **Upstream entry**:
 The saved configuration of one **Upstream**: its name, how the **Gateway** launches and reaches it, and its **Credential slots**. Its name is chosen once by the user and never changes.
