@@ -37,7 +37,7 @@ Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents
 The significant decisions are ADRs in `docs/adr/`. These smaller ones have no ADR:
 
 - Clients connect over Streamable HTTP and see one MCP server.
-- Audit events and Admin events are metadata only, never tool arguments. Admin events are kept apart from per-user Audit events. Local admin logins are recorded prominently.
+- Audit events and Admin events are metadata only, never tool arguments. Admin events are kept apart from per-user Audit events as a distinct kind of record (they may share storage). Local admin logins are recorded prominently.
 - OpenTelemetry over OTLP to a collector for metrics and traces. Logs always go to stdout, and also over OTLP when configured. Telemetry export is off by default in single-user mode.
 - In single-user mode the web panel and MCP endpoint bind to localhost only, with strict Host and Origin checks on the MCP endpoint and no token.
 

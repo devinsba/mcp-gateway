@@ -97,3 +97,11 @@ _Avoid_: Log entry, log line
 **Admin event**:
 A metadata-only record of an admin action, such as changing a **Rule**, an **Approval** or a **Credential lifetime cap**, kept apart from **Audit events**.
 _Avoid_: Admin log, audit event (for this meaning)
+
+**System event**:
+A metadata-only record of something the **Gateway** or an **Upstream** did on its own, with no person behind it, such as **Drift**.
+_Avoid_: Admin event or audit event (for this meaning)
+
+**Audit record**:
+The append-only record that holds every **Audit event**, **Admin event** and **System event**, each marked with its kind.
+_Avoid_: Audit log, event log
