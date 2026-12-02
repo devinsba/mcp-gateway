@@ -1,0 +1,99 @@
+# MCP Gateway
+
+A service that sits in front of many MCP servers and presents them to clients as one MCP server, applying tool policy, brokering credentials and keeping an audit record on the way through.
+
+## Language
+
+### Parties
+
+**Gateway**:
+The product as a whole: the single MCP server that **Clients** connect to, which fronts many **Upstreams**.
+_Avoid_: Aggregator, proxy, MCP Aggregator
+
+**Router**:
+The part of the **Gateway** that decides whether a call may reach an **Upstream** and forwards it there.
+_Avoid_: Proxy, dispatcher
+
+**Client**:
+An MCP client (an agent or app) connected to the **Gateway**.
+_Avoid_: Caller, consumer
+
+**Upstream**:
+An MCP server that the **Gateway** fronts and forwards calls to.
+_Avoid_: MCP server (for this meaning), backend, sandbox, downstream
+
+**Launcher**:
+The component that starts and stops an **Upstream**, either as a plain side process or inside a **Sandbox**.
+_Avoid_: Runner, spawner, supervisor
+
+**Sandbox**:
+The isolation unit a **Launcher** creates to run one **Upstream** for one user.
+_Avoid_: Container, upstream
+
+### Secrets
+
+**Secret backend**:
+The single interface through which the **Gateway** stores, reads, lists and erases secrets, in every mode.
+_Avoid_: Vault, secret store, keystore
+
+**Secret helper**:
+An external binary that implements the **Secret backend** by speaking the Git credential helper protocol.
+_Avoid_: Credential helper plugin, vault
+
+**Upstream credential**:
+A secret the **Gateway** holds and uses to call an **Upstream** as itself. A **Client**'s own token is never one.
+_Avoid_: Pass-through token, user token
+
+**Static credential**:
+An **Upstream credential** the user supplies by hand, for an **Upstream** without OAuth.
+_Avoid_: API key (as the generic term), PAT
+
+**Credential lifetime cap**:
+The admin-set maximum lifetime of a **Static credential** for one **Upstream**. A user may choose a shorter lifetime, never a longer one.
+_Avoid_: TTL, expiry policy
+
+### Modes
+
+**Single-user mode**:
+A **Gateway** deployment that serves exactly one person, with no login and no admin/user split.
+_Avoid_: Local mode, desktop mode
+
+**Multi-user mode**:
+A **Gateway** deployment that serves many people, each signing in and each with their own credentials and tool access.
+_Avoid_: Shared mode, self-hosted mode, server mode
+
+### Tools and policy
+
+**Prefixed tool name**:
+The name under which a **Client** sees an **Upstream**'s tool: the **Upstream**'s name followed by the tool's own name. It is the only name a tool is ever exposed or called by.
+_Avoid_: Alias, bare name, namespaced tool
+
+**Rule**:
+A statement that allows or denies one **Prefixed tool name** for a target: a user, group, role or everyone.
+_Avoid_: Permission, ACL entry, toggle
+
+**Global rule**:
+A **Rule** whose target is everyone.
+_Avoid_: Default rule
+
+**Approval**:
+The act that pins a tool's name, description and schema by hash, once for the whole **Gateway**. A tool with no current **Approval** is hidden from every **Client**, whatever the **Rules** say.
+_Avoid_: Enable, allow (for this meaning)
+
+**Drift**:
+A change by an **Upstream** to an approved tool's name, description or schema, which voids its **Approval** until it is re-approved.
+_Avoid_: Schema change, mutation
+
+### People and records
+
+**Local admin**:
+The break-glass admin account that signs in directly to the **Gateway**, outside the identity provider.
+_Avoid_: Root, superuser, bootstrap user
+
+**Audit event**:
+A metadata-only record of one thing a user did through the **Gateway**, such as a tool call or a denied call.
+_Avoid_: Log entry, log line
+
+**Admin event**:
+A metadata-only record of an admin action, such as changing a **Rule**, an **Approval** or a **Credential lifetime cap**, kept apart from **Audit events**.
+_Avoid_: Admin log, audit event (for this meaning)
