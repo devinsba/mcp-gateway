@@ -35,7 +35,7 @@ One running **Upstream** for one Upstream name and one user. In **Single-user mo
 _Avoid_: Upstream process, replica
 
 **Upstream state**:
-Where one **Upstream instance** stands, shown in the panel and named in the errors a **Client** gets: Starting, Running, Restarting (waiting out its backoff after a failure), Failed (gave up after repeated failures, down until the user restarts it), Needs credential (a **Credential slot** has no value) or Stopped. Only a Running **Upstream**'s tools are listed.
+Where one **Upstream instance** stands, shown in the panel and named in the errors a **Client** gets: Starting, Running, Restarting (waiting out its backoff after a failure), Failed (gave up after repeated failures, down until the user restarts it), Needs credential (a **Credential slot** has no value) or Stopped (the user stopped it; saved in its **Upstream entry**, so it stays stopped across **Gateway** restarts until the user starts it). Only a Running **Upstream**'s tools are listed.
 _Avoid_: Status, health
 
 **Liveness probe**:
@@ -43,7 +43,7 @@ The request the **Gateway** sends each Running **Upstream instance** every 30 se
 _Avoid_: Ping (for this meaning), health check, heartbeat
 
 **Upstream entry**:
-The saved configuration of one **Upstream**: its name, how the **Gateway** launches and reaches it, and its **Credential slots**. Its name is chosen once by the user and never changes.
+The saved configuration of one **Upstream**: its name, how the **Gateway** launches and reaches it, its **Credential slots**, and whether the user has stopped it. Its name is chosen once by the user and never changes.
 _Avoid_: Server config, upstream definition
 
 **Sandbox**:
@@ -139,6 +139,10 @@ _Avoid_: Status, toggle, enabled/disabled
 **Drift diff**:
 What the panel shows for a drifted tool: each JSON pointer path in the **Pinned definition** that was added, removed or changed, with old and new values and, for strings, the changed words highlighted. Invisible characters are shown as escapes.
 _Avoid_: Schema diff, changeset
+
+**Needs-you queue**:
+The web panel page that lists what is waiting on the owner in **Single-user mode**: New and Drifted tools (not Denied ones) and Failed or Needs credential **Upstreams**. Each item opens beside the list, a New tool with its whole **Pinned definition** and a Drifted one with its **Drift diff**.
+_Avoid_: Inbox, approvals page, notifications
 
 ### People and records
 
