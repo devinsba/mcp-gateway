@@ -61,11 +61,19 @@ An external binary that implements the **Secret backend** by speaking the Git cr
 _Avoid_: Credential helper plugin, vault
 
 **Plaintext fallback**:
-The default **Secret backend**'s deliberately unencrypted file, used in **Single-user mode** when the OS keychain probe fails. It must be owner-only (0600, in a directory no one else can write); otherwise the **Gateway** refuses to start. While it is active the **Gateway** warns at startup, in the panel and with a **System event**.
+The default **Secret backend**'s deliberately unencrypted file, used in **Single-user mode** when the **Keychain probe** fails. It must be owner-only (0600, in a directory no one else can write); otherwise the **Gateway** refuses to start. While it is active the **Gateway** warns at startup, in the panel and with a **System event**.
 _Avoid_: Insecure store, file backend
 
+**Keychain probe**:
+The check the default **Secret backend** runs once at startup to decide between the OS keychain and the **Plaintext fallback**. On Linux the session bus must be reachable without autolaunch, the Secret Service provider already running, and its collection present and unlocked; on macOS the default keychain must exist and be unlocked. It then stores, reads back and erases a sentinel item. Every step has a 5-second deadline and the whole probe 15 seconds; any failure means fallback, or refusal to start when the keychain is required. Never re-run while the **Gateway** runs.
+_Avoid_: Keychain check, health check
+
+**Keychain service**:
+The service name under which the **Gateway** stores its items in the OS keychain, `mcp-gateway` by default and set by `--keychain-service`; each secret's key is the item's account. Changing it moves nothing.
+_Avoid_: Keychain namespace, keychain prefix
+
 **Keychain migration**:
-The all-or-nothing startup move of every secret from the **Plaintext fallback** into the OS keychain once the keychain probe succeeds. If any secret clashes, fails to store or fails to read back, nothing moves and the **Plaintext fallback** stays active; on success the plaintext file is deleted.
+The all-or-nothing startup move of every secret from the **Plaintext fallback** into the OS keychain once the **Keychain probe** succeeds. If any secret clashes, fails to store or fails to read back, nothing moves and the **Plaintext fallback** stays active; on success the plaintext file is deleted.
 _Avoid_: Secret import, upgrade
 
 **Upstream credential**:
