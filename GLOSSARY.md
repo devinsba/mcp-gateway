@@ -101,12 +101,20 @@ A **Rule** whose target is everyone.
 _Avoid_: Default rule
 
 **Approval**:
-The act that pins a tool's name, description and schema by hash, once for the whole **Gateway**. A tool with no current **Approval** is hidden from every **Client**, whatever the **Rules** say.
+The act that pins a tool's **Pinned definition** by hash, once for the whole **Gateway**, keyed by its **Prefixed tool name**. It stores the hash and the **Pinned definition** itself. A tool is served only while its live hash equals the approved hash; a tool with no matching **Approval** is hidden from every **Client**, whatever the **Rules** say.
 _Avoid_: Enable, allow (for this meaning)
 
+**Pinned definition**:
+The part of an **Upstream**'s tool that an **Approval** covers and the **Gateway** serves: its original name, title, description, inputSchema, outputSchema and annotations, as canonical JSON (RFC 8785). Its hash is SHA-256, stored as `v1:` plus hex. Icons and `_meta` are not part of it and are never served.
+_Avoid_: Tool definition (for this meaning), approved schema, fingerprint
+
 **Drift**:
-A change by an **Upstream** to an approved tool's name, description or schema, which voids its **Approval** until it is re-approved.
+A change by an **Upstream** to an approved tool's **Pinned definition**, so its live hash no longer matches its **Approval**. The tool is hidden until it is re-approved, or until the **Upstream** changes it back.
 _Avoid_: Schema change, mutation
+
+**Drift diff**:
+What the panel shows for a drifted tool: each JSON pointer path in the **Pinned definition** that was added, removed or changed, with old and new values and, for strings, the changed words highlighted. Invisible characters are shown as escapes.
+_Avoid_: Schema diff, changeset
 
 ### People and records
 
