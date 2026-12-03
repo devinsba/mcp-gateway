@@ -60,6 +60,14 @@ _Avoid_: Vault, secret store, keystore
 An external binary that implements the **Secret backend** by speaking the Git credential helper protocol.
 _Avoid_: Credential helper plugin, vault
 
+**Plaintext fallback**:
+The default **Secret backend**'s deliberately unencrypted file, used in **Single-user mode** when the OS keychain probe fails. It must be owner-only (0600, in a directory no one else can write); otherwise the **Gateway** refuses to start. While it is active the **Gateway** warns at startup, in the panel and with a **System event**.
+_Avoid_: Insecure store, file backend
+
+**Keychain migration**:
+The all-or-nothing startup move of every secret from the **Plaintext fallback** into the OS keychain once the keychain probe succeeds. If any secret clashes, fails to store or fails to read back, nothing moves and the **Plaintext fallback** stays active; on success the plaintext file is deleted.
+_Avoid_: Secret import, upgrade
+
 **Upstream credential**:
 A secret the **Gateway** holds and uses to call an **Upstream** as itself. A **Client**'s own token is never one.
 _Avoid_: Pass-through token, user token
