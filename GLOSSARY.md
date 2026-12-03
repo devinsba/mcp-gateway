@@ -73,7 +73,7 @@ A named place in an **Upstream entry** for one **Static credential**, saying whe
 _Avoid_: Secret reference, secret placeholder
 
 **Credential lifetime cap**:
-The admin-set maximum lifetime of a **Static credential** for one **Upstream**. A user may choose a shorter lifetime, never a longer one.
+The admin-set maximum lifetime of a **Static credential** for one **Upstream**, in **Multi-user mode** only. A user may choose a shorter lifetime, never a longer one. In **Single-user mode** there is no cap and no lifetime: a **Static credential** lives until the owner deletes it.
 _Avoid_: TTL, expiry policy
 
 ### Modes
@@ -111,6 +111,10 @@ _Avoid_: Tool definition (for this meaning), approved schema, fingerprint
 **Drift**:
 A change by an **Upstream** to an approved tool's **Pinned definition**, so its live hash no longer matches its **Approval**. The tool is hidden until it is re-approved, or until the **Upstream** changes it back.
 _Avoid_: Schema change, mutation
+
+**Tool state**:
+Where one tool stands for policy in **Single-user mode**, shown in the panel instead of **Rules**: New (no **Approval** and no deny), Approved (live hash matches its **Approval**, served), Drifted (live hash differs, hidden), Denied (a deny **Global rule**, hidden whatever its **Approval**) or Missing (it has an **Approval** or a deny but isn't in its **Upstream**'s current tool list, or the **Upstream** isn't Running). The owner moves a tool between states with Approve, Re-approve, Revoke, Deny and Undeny.
+_Avoid_: Status, toggle, enabled/disabled
 
 **Drift diff**:
 What the panel shows for a drifted tool: each JSON pointer path in the **Pinned definition** that was added, removed or changed, with old and new values and, for strings, the changed words highlighted. Invisible characters are shown as escapes.
