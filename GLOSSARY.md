@@ -102,6 +102,10 @@ _Avoid_: Local mode, desktop mode
 A **Gateway** deployment that serves many people, each signing in and each with their own credentials and tool access.
 _Avoid_: Shared mode, self-hosted mode, server mode
 
+**Local origin check**:
+The test every request to a **Single-user mode** **Gateway**, panel or **Client** endpoint, must pass before anything else handles it: its Host names the **Gateway**'s own loopback address and port, and its Origin, if it has one, is the **Gateway**'s own. It is what stops web pages, by DNS rebinding or cross-site requests, from reaching the panel or calling tools; local processes that send no Origin are an accepted risk.
+_Avoid_: Localhost protection, CSRF check, Host check
+
 ### Tools and policy
 
 **Prefixed tool name**:
